@@ -89,8 +89,8 @@ if (parsedIdResult.IsSuccess)
 
 For more examples and detailed usage instructions, visit:
 
-  * **[[Quick Start Guide](Quick-Start-Guide)](Quick-Start-Guide)**
-  * **[[Basic Usage Patterns](Basic-Usage-Patterns)](Basic-Usage-Patterns)**
+  * **[[Quick Start Guide](Quick-Start-Guide)]**
+  * **[[Basic Usage Patterns](Basic-Usage-Patterns)]*
 
 -----
 
@@ -107,14 +107,14 @@ Explore the wiki to deepen your understanding of Zentient.Results:
 ### How-To Guides
 
   * **[Chaining and Composing Operations (`Map`, `Bind`, `Then`)](Chaining-and-Composing-Operations)**
-  * **[[Integrating with ASP.NET Core Controllers and Minimal APIs](Integrating-with-ASP.NET-Core)](Integrating-with-ASP.NET-Core)**
-  * **[[Customizing Result Statuses and Error Information](Customizing-Result-Statuses-and-Error-Information)](Customizing-Result-Statuses-and-Error-Information)**
-  * **[Serialization and Deserialization with `System.Text.Json`](Serialization-and-Deserialization)**
+  * **[[Integrating with ASP.NET Core Controllers and Minimal APIs](Integrating-with-ASP.NET-Core)]**
+  * **[[Customizing Result Statuses and Error Information](Customizing-Result-Statuses-and-Error-Information)]**
+  * **[Serialization and Deserialization with `System.Text.Json`]**
 
 ### Architectural Deep Dive
 
-  * **[[Architecture Overview (ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/ARCHITECTURE.md)**
-  * **[Key Design Decisions (Design_Decisions.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/DESIGN_DECISIONS.md)**
+  * **[[Architecture Overview (ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/ARCHITECTURE.md)]**
+  * **[Key Design Decisions (Design_Decisions.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/DESIGN_DECISIONS.md)]**
 
 -----
 
@@ -122,15 +122,15 @@ Explore the wiki to deepen your understanding of Zentient.Results:
 
 We welcome contributions from the community! If you're interested in helping us improve Zentient.Results, please refer to:
 
-  * **[[Contributing Guidelines (CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**
-  * **[Code of Conduct (CODE_OF_CONDUCT.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CODE_OF_CONDUCT.md)**
+  * **[[Contributing Guidelines (CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)]**
+  * **[Code of Conduct ([CODE_OF_CONDUCT.md](https://github.com/ulfbou/Zentient.Results/blob/main/CODE_OF_CONDUCT.md))]**
 
 -----
 
 ## Support & Community
 
-  * **Report an Issue:** If you find a bug or have a feature request, please open an issue on our [[GitHub Issues page](https://github.com/ulfbou/Zentient.Results/issues)](https://github.com/ulfbou/Zentient.Results/issues).
-  * **Discussions:** (Optional: Link to GitHub Discussions if enabled) Join our discussions to ask questions or share ideas.
+  * **Report an Issue:** If you find a bug or have a feature request, please open an issue on our [[GitHub Issues page](https://github.com/ulfbou/Zentient.Results/issues)].
+  * **Discussions:** Join our [[Discussions](https://github.com/ulfbou/Zentient.Results/discussions)] to ask questions or share ideas.
 
 -----
 
