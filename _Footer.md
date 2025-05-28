@@ -19,10 +19,10 @@ Licensed under the MIT License. See the [[LICENSE](https://github.com/ulfbou/Zen
 
 ### Stay Connected
 
-  * **Discussions:** (If enabled on the repository, link to GitHub Discussions)
+  * **[[Discussions](https://github.com/ulfbou/Zentient.Results/discussions)]:** Feel free to Ask questions or Share ideas. 
 
 -----
 
-*Thank you for exploring the Zentient.Results documentation\! We hope it helps you build robust and reliable applications.*
+*Thank you for exploring the Zentient.Results documentation! We hope it helps you build robust and reliable applications.*
 
 *Last updated: 28 May 2025*
