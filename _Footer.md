@@ -1,6 +1,6 @@
 -----
 
-## © 2023-2025 Ulf Bourelius. All rights reserved.
+## © 2025 Ulf Bourelius. All rights reserved.
 
 Licensed under the MIT License. See the [[LICENSE](https://github.com/ulfbou/Zentient.Results/blob/main/LICENSE)] file for more details.
 
