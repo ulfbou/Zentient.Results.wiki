@@ -1,0 +1,1 @@
+(c) 2025 Zentient.Results team
