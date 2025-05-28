@@ -1,4 +1,4 @@
-# Welcome to the Zentient.Results Wiki\!
+# Welcome to the Zentient.Results Wiki!
 
 This wiki serves as the comprehensive documentation hub for **Zentient.Results**, a modern, lightweight, and extensible .NET library for structured result handling. Whether you're a developer evaluating the framework, an architect designing robust systems, or a contributor looking to dive deeper, you'll find the information you need here.
 
@@ -89,8 +89,8 @@ if (parsedIdResult.IsSuccess)
 
 For more examples and detailed usage instructions, visit:
 
-  * **[[Quick Start Guide](https://www.google.com/search?q=Quick-Start-Guide)](https://www.google.com/search?q=Quick-Start-Guide)**
-  * **[[Basic Usage Patterns](https://www.google.com/search?q=Basic-Usage-Patterns)](https://www.google.com/search?q=Basic-Usage-Patterns)**
+  * **[[Quick Start Guide](Quick-Start-Guide)](Quick-Start-Guide)**
+  * **[[Basic Usage Patterns](Basic-Usage-Patterns)](Basic-Usage-Patterns)**
 
 -----
 
@@ -100,38 +100,38 @@ Explore the wiki to deepen your understanding of Zentient.Results:
 
 ### Core Concepts
 
-  * **[Understanding `IResult` and `IResult<T>`](https://www.google.com/search?q=Understanding-IResult-and-IResult-T)**
-  * **[Structured Error Handling with `ErrorInfo` and `ErrorCategory`](https://www.google.com/search?q=Structured-Error-Handling-with-ErrorInfo-and-ErrorCategory)**
-  * **[Managing Operation Status with `IResultStatus` and `ResultStatuses`](https://www.google.com/search?q=Managing-Operation-Status-with-IResultStatus-and-ResultStatuses)**
+  * **[Understanding `IResult` and `IResult<T>`](Understanding-IResult-and-IResult-T)**
+  * **[Structured Error Handling with `ErrorInfo` and `ErrorCategory`](Structured-Error-Handling-with-ErrorInfo-and-ErrorCategory)**
+  * **[Managing Operation Status with `IResultStatus` and `ResultStatuses`](Managing-Operation-Status-with-IResultStatus-and-ResultStatuses)**
 
 ### How-To Guides
 
-  * **[Chaining and Composing Operations (`Map`, `Bind`, `Then`)](https://www.google.com/search?q=Chaining-and-Composing-Operations)**
-  * **[[Integrating with ASP.NET Core Controllers and Minimal APIs](https://www.google.com/search?q=Integrating-with-ASP.NET-Core)](https://www.google.com/search?q=Integrating-with-ASP.NET-Core)**
-  * **[[Customizing Result Statuses and Error Information](https://www.google.com/search?q=Customizing-Result-Statuses-and-Error-Information)](https://www.google.com/search?q=Customizing-Result-Statuses-and-Error-Information)**
-  * **[Serialization and Deserialization with `System.Text.Json`](https://www.google.com/search?q=Serialization-and-Deserialization)**
+  * **[Chaining and Composing Operations (`Map`, `Bind`, `Then`)](Chaining-and-Composing-Operations)**
+  * **[[Integrating with ASP.NET Core Controllers and Minimal APIs](Integrating-with-ASP.NET-Core)](Integrating-with-ASP.NET-Core)**
+  * **[[Customizing Result Statuses and Error Information](Customizing-Result-Statuses-and-Error-Information)](Customizing-Result-Statuses-and-Error-Information)**
+  * **[Serialization and Deserialization with `System.Text.Json`](Serialization-and-Deserialization)**
 
 ### Architectural Deep Dive
 
-  * **[[Architecture Overview (ARCHITECTURE.md)](https://www.google.com/search?q=https://github.com/ulfbou/Zentient.Results/blob/main/ARCHITECTURE.md)](https://www.google.com/search?q=https://github.com/ulfbou/Zentient.Results/blob/main/ARCHITECTURE.md)**
-  * **[Key Design Decisions (Design\_Decisions.md)](https://www.google.com/search?q=https://github.com/ulfbou/Zentient.Results/blob/main/Design_Decisions.md)**
+  * **[[Architecture Overview (ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/ARCHITECTURE.md)**
+  * **[Key Design Decisions (Design_Decisions.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Design_Decisions.md)**
 
 -----
 
 ## Contributing
 
-We welcome contributions from the community\! If you're interested in helping us improve Zentient.Results, please refer to:
+We welcome contributions from the community! If you're interested in helping us improve Zentient.Results, please refer to:
 
-  * **[[Contributing Guidelines (CONTRIBUTING.md)](https://www.google.com/search?q=https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)](https://www.google.com/search?q=https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**
-  * **[Code of Conduct (CODE\_OF\_CONDUCT.md)](https://www.google.com/search?q=https://github.com/ulfbou/Zentient.Results/blob/main/CODE_OF_CONDUCT.md)**
+  * **[[Contributing Guidelines (CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**
+  * **[Code of Conduct (CODE_OF_CONDUCT.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CODE_OF_CONDUCT.md)**
 
 -----
 
 ## Support & Community
 
-  * **Report an Issue:** If you find a bug or have a feature request, please open an issue on our [[GitHub Issues page](https://www.google.com/search?q=https://github.com/ulfbou/Zentient.Results/issues)](https://www.google.com/search?q=https://github.com/ulfbou/Zentient.Results/issues).
+  * **Report an Issue:** If you find a bug or have a feature request, please open an issue on our [[GitHub Issues page](https://github.com/ulfbou/Zentient.Results/issues)](https://github.com/ulfbou/Zentient.Results/issues).
   * **Discussions:** (Optional: Link to GitHub Discussions if enabled) Join our discussions to ask questions or share ideas.
 
 -----
 
-Thank you for your interest in Zentient.Results\! We hope it helps you build more robust and maintainable .NET applications.
+Thank you for your interest in Zentient.Results! We hope it helps you build more robust and maintainable .NET applications.
