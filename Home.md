@@ -113,8 +113,8 @@ Explore the wiki to deepen your understanding of Zentient.Results:
 
 ### Architectural Deep Dive
 
-  * **[[Architecture Overview (ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/ARCHITECTURE.md)**
-  * **[Key Design Decisions (Design_Decisions.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Design_Decisions.md)**
+  * **[[Architecture Overview (ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/ARCHITECTURE.md)**
+  * **[Key Design Decisions (Design_Decisions.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/Design_Decisions.md)**
 
 -----
 
@@ -122,8 +122,8 @@ Explore the wiki to deepen your understanding of Zentient.Results:
 
 We welcome contributions from the community! If you're interested in helping us improve Zentient.Results, please refer to:
 
-  * **[[Contributing Guidelines (CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**
-  * **[Code of Conduct (CODE_OF_CONDUCT.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CODE_OF_CONDUCT.md)**
+  * **[[Contributing Guidelines (CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/CONTRIBUTING.md)**
+  * **[Code of Conduct (CODE_OF_CONDUCT.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/CODE_OF_CONDUCT.md)**
 
 -----
 
