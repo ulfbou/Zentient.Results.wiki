@@ -89,8 +89,8 @@ if (parsedIdResult.IsSuccess)
 
 For more examples and detailed usage instructions, visit:
 
-  * **[[Quick Start Guide](Quick-Start-Guide)]**
-  * **[[Basic Usage Patterns](Basic-Usage-Patterns)]*
+  * **[Quick Start Guide](Quick-Start-Guide)**
+  * **[Basic Usage Patterns](Basic-Usage-Patterns)**
 
 -----
 
