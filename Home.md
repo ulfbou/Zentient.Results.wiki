@@ -107,14 +107,14 @@ Explore the wiki to deepen your understanding of Zentient.Results:
 ### How-To Guides
 
   * **[Chaining and Composing Operations (`Map`, `Bind`, `Then`)](Chaining-and-Composing-Operations)**
-  * **[[Integrating with ASP.NET Core Controllers and Minimal APIs](Integrating-with-ASP.NET-Core)]**
-  * **[[Customizing Result Statuses and Error Information](Customizing-Result-Statuses-and-Error-Information)]**
-  * **[Serialization and Deserialization with `System.Text.Json`]**
+  * **[Integrating with ASP.NET Core Controllers and Minimal APIs](Integrating-with-ASP.NET-Core)**
+  * **[Customizing Result Statuses and Error Information](Customizing-Result-Statuses-and-Error-Information)**
+  * **[Serialization and Deserialization with `System.Text.Json`](Serialization-and-Deserialization)**
 
 ### Architectural Deep Dive
 
-  * **[[Architecture Overview (ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/ARCHITECTURE.md)]**
-  * **[Key Design Decisions (Design_Decisions.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/DESIGN_DECISIONS.md)]**
+  * **[Architecture Overview](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/ARCHITECTURE.md)**
+  * **[Key Design Decisions](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/DESIGN_DECISIONS.md)**
 
 -----
 
@@ -122,8 +122,8 @@ Explore the wiki to deepen your understanding of Zentient.Results:
 
 We welcome contributions from the community! If you're interested in helping us improve Zentient.Results, please refer to:
 
-  * **[[Contributing Guidelines (CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)]**
-  * **[Code of Conduct ([CODE_OF_CONDUCT.md](https://github.com/ulfbou/Zentient.Results/blob/main/CODE_OF_CONDUCT.md))]**
+  * **[Contributing Guidelines](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**
+  * **[Code of Conduct](https://github.com/ulfbou/Zentient.Results/blob/main/CODE_OF_CONDUCT.md)**
 
 -----
 
