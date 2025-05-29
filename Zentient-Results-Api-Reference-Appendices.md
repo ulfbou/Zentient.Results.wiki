@@ -10,7 +10,7 @@ The Changelog provides a historical record of all significant changes, new featu
 
 For the detailed history of changes, please refer to the dedicated wiki page:
 
-* [**Changelog**](https://github.com/your-repo/zentient-results/wiki/Changelog) (Placeholder: Link to your actual GitHub Wiki Changelog page)
+* [**Changelog**](https://github.com/ulfbou/Zentient.Results/wiki/Changelog)
 
 ## Migration Guide
 
@@ -44,15 +44,15 @@ The Glossary defines key terms and concepts used throughout the Zentient.Results
 
 **Status**: This section will be populated with core terms and updated as new concepts are introduced or clarified.
 
-* **Potential Terms**:
-    * `Result`
-    * `Result<T>`
-    * `ErrorInfo`
-    * `ErrorCategory`
-    * `IResultStatus`
-    * Factory Method
-    * Functional Composition
-    * Monad (brief explanation in context of `Result`)
-    * Side-Effect
-    * Immutability
-    * Value Object
+* **Terms**:
+    * [`Result`](Zentient-Results-Api-Reference-Glossary#Result)
+    * [`Result<T>`](Zentient-Results-Api-Reference-Glossary#ResultT)
+    * [`ErrorInfo`](Zentient-Results-Api-Reference-Glossary#ErrorInfo)
+    * [`ErrorCategory`](Zentient-Results-Api-Reference-Glossary#ErrorCategory)
+    * [`IResultStatus`](Zentient-Results-Api-Reference-Glossary#IResultStatus)
+    * [Factory Method](Zentient-Results-Api-Reference-Glossary#Factory-Method)
+    * [Functional Composition](Zentient-Results-Api-Reference-Glossary#Functional-Composition)
+    * [Monad](Zentient-Results-Api-Reference-Glossary#Monad)
+    * [Side-Effect](Zentient-Results-Api-Reference-Glossary#Side-Effect)
+    * [Immutability](Zentient-Results-Api-Reference-Glossary#Immutability)
+    * [Value Object](Zentient-Results-Api-Reference-Glossary#Value-Object)
