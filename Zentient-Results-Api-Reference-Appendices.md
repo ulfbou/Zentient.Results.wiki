@@ -45,7 +45,7 @@ The Glossary defines key terms and concepts used throughout the Zentient.Results
 **Status**: This section will be populated with core terms and updated as new concepts are introduced or clarified.
 
 * **Terms**:
-    * [**`Result**`](Zentient-Results-Api-Reference-Glossary#Result)
+    * [**`Result`**](Zentient-Results-Api-Reference-Glossary#Result)
     * [**`Result<T>`**](Zentient-Results-Api-Reference-Glossary#ResultT)
     * [**`ErrorInfo`**](Zentient-Results-Api-Reference-Glossary#ErrorInfo)
     * [**`ErrorCategory`**](Zentient-Results-Api-Reference-Glossary#ErrorCategory)
