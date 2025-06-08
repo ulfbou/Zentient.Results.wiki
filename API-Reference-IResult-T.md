@@ -1,9 +1,5 @@
 # API Reference: IResult<T>
 
-This document provides a detailed reference for `IResult<T>`, a core interface within the Zentient.Results library.
-
------
-
 ## 1. IResult<T>
 
 ### 1.1. Overview
