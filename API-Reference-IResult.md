@@ -1,9 +1,5 @@
 # API Reference: IResult
 
-This document provides a detailed reference for `IResult`, a core interface within the Zentient.Results library.
-
----
-
 ## 1. IResult
 
 ### 1.1. Overview
