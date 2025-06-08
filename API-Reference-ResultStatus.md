@@ -1,9 +1,5 @@
 # API Reference: ResultStatus
 
-This document provides a detailed reference for `ResultStatus`, a core struct within the Zentient.Results library.
-
----
-
 ## 1. ResultStatus
 
 ### 1.1. Overview
