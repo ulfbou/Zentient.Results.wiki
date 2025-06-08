@@ -1,9 +1,5 @@
 # API Reference: ResultJsonConverter
 
-This document provides a detailed reference for `ResultJsonConverter`, a custom JSON converter within the Zentient.Results library.
-
----
-
 ## 1. ResultJsonConverter
 
 ### 1.1. Overview
