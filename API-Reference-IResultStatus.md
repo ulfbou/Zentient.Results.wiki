@@ -1,9 +1,5 @@
 # API Reference: IResultStatus
 
-This document provides a detailed reference for `IResultStatus`, a core interface within the Zentient.Results library.
-
----
-
 ## 1. IResultStatus
 
 ### 1.1. Overview
