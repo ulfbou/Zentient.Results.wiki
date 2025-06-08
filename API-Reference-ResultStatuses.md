@@ -1,9 +1,5 @@
 # API Reference: ResultStatuses
 
-This document provides a detailed reference for `ResultStatuses`, a static class within the Zentient.Results library.
-
----
-
 ## 1. ResultStatuses
 
 ### 1.1. Overview
