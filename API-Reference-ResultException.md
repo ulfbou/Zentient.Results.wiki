@@ -1,9 +1,5 @@
 # API Reference: ResultException
 
-This document provides a detailed reference for `ResultException`, a custom exception class within the Zentient.Results library.
-
----
-
 ## 1. ResultException
 
 ### 1.1. Overview
