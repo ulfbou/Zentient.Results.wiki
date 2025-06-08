@@ -1,9 +1,5 @@
 # API Reference: ErrorCategory
 
-This document provides a detailed reference for `ErrorCategory`, a core enum within the Zentient.Results library.
-
----
-
 ## 1. ErrorCategory
 
 ### 1.1. Overview
