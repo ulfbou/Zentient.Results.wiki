@@ -1,9 +1,5 @@
 # API Reference: ErrorInfo
 
-This document provides a detailed reference for `ErrorInfo`, a core struct within the Zentient.Results library.
-
----
-
 ## 1. ErrorInfo
 
 ### 1.1. Overview
