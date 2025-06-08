@@ -1,9 +1,5 @@
 # API Reference: Result<T>
 
-This document provides a detailed reference for `Result<T>`, a core struct within the Zentient.Results library.
-
------
-
 ## 1. Result<T>
 
 ### 1.1. Overview
