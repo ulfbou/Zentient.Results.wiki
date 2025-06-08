@@ -1,4 +1,3 @@
-
 ### Zentient.Results Documentation
 
 * [**Home**](https://github.com/ulfbou/Zentient.Results/wiki)
@@ -22,6 +21,27 @@
 * [Chaining & Composing Operations](Chaining-and-Composing-Operations)
 * [Functional Utilities (`Map`, `Bind`, `Then`, `Tap`, etc.)](zentient-results-api-reference-Functional-Utilities)
 * [Inspection & Querying Results](zentient-results-api-reference-Inspection-Querying)
+
+#### 📖 API Reference
+
+  * **Core Result Types**
+      * [`IResult`](API-Reference-IResult)
+      * [`IResult<T>`](API-Reference-IResult-T)
+      * [`Result`](API-Reference-Result)
+      * [`Result<T>`](API-Reference-Result-T)
+  * **Error Handling Components**
+      * [`ErrorInfo`](API-Reference-ErrorInfo)
+      * [`ErrorCategory`](API-Reference-ErrorCategory)
+      * [`ResultException`](API-Reference-ResultException)
+  * **Result Status System**
+      * [`IResultStatus`](API-Reference-IResultStatus)
+      * [`ResultStatus`](API-Reference-ResultStatus)
+      * [`ResultStatuses`](API-Reference-ResultStatuses)
+  * **Extension Methods**
+      * [`ResultExtensions`](API-Reference-ResultExtensions)
+      * [`ResultStatusExtensions`](API-Reference-ResultStatusExtensions)
+  * **Serialization**
+      * [`ResultJsonConverter`](API-Reference-ResultJsonConverter)
 
 #### 🌐 Integration & Advanced Topics
 
