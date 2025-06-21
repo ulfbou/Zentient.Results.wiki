@@ -1,62 +1,160 @@
-# API Reference: IResult
+# 📘 API Reference: `interface` – `Zentient.Results.IResult`
 
-## 1. IResult
-
-### 1.1. Overview
-* **Namespace:** `Zentient.Results`
-* **Type:** `Interface`
-* **Summary:** Defines the fundamental contract for the outcome of any operation in Zentient.Results. It provides properties to unequivocally determine if an operation succeeded or failed, and to access associated messages, errors, and status information, irrespective of whether a value was returned.
-
-### 1.2. Design Philosophy / Rationale
-`IResult` serves as the base contract for both the non-generic `Result` and the generic `IResult<T>`. Its design ensures a consistent and explicit way to communicate the success or failure of an operation across all layers of an application. By defining common properties for inspecting the outcome, it enables polymorphic handling of results, simplifying client code that needs to react to an operation's completion, regardless of the specific data it might carry.
-
-### 1.3. Inheritance / Implementation
-* **Implemented by:** `Result`, `IResult<T>` (which itself is implemented by `Result<T>`)
+> **Namespace:** `Zentient.Results`
+> **Assembly:** `Zentient.Results.dll`
+> **Available since:** `v0.1.0`
 
 ---
 
-## 2. Properties
+## 📖 Summary
 
-### 2.1. `IsSuccess`
+Represents the **contract for a non-generic operation result**, describing the binary outcome of an operation—**success or failure**—along with a structured list of errors, semantic result status, and diagnostic messages.
+
+> `IResult` is the base abstraction for failure-aware pipelines across the Zentient Framework. It enables structured error propagation, traceability, and composability in functional and protocol-oriented workflows.
+
+---
+
+## 🔖 Type Signature
+
+```csharp
+public interface IResult
+```
+
+---
+
+## 💡 Design Philosophy / Rationale
+
+`IResult` is designed to be a **transport-agnostic, failure-aware contract** that captures operational outcomes without assuming a return value. It supports cross-cutting concerns such as diagnostics, telemetry, and protocol adaptation.
+
+### Key Principles:
+
+* ✅ **Binary Outcome Modeling:** Separates success/failure via `IsSuccess` and `IsFailure` for intuitive branching.
+* 📦 **Structured Error Representation:** Uses `ErrorInfo` to encode machine-readable and human-understandable errors.
+* 🔄 **Protocol Independence:** `IResultStatus` enables mapping outcomes to HTTP, gRPC, or messaging status codes.
+* 📑 **Message Separation:** General-purpose `Messages` are kept distinct from semantic `Errors` to serve logging, hints, and audits.
+* 🧱 **Foundation for Composition:** Designed to support functional operations such as `Map`, `Bind`, and `Match` via implementing types.
+
+---
+
+## 📦 Properties
+
+All properties in `IResult` are **read-only** and implementation-dependent. They reflect the immutable state of a result after it has been created.
+
+### 1. `IsSuccess`
+
 * **Type:** `bool`
-* **Summary:** Gets a value indicating whether the operation represented by this result was successful.
-* **Behavior:** Returns `true` if the `Status.Code` is in the 2xx range (inclusive of 200 and exclusive of 300) **AND** there are no associated `Errors`. Otherwise, returns `false`.
+* **Summary:** Indicates whether the result represents a successful outcome.
+* **Behavior:** Returns `true` if no errors are present. Typically used to control branching logic.
 
-### 2.2. `IsFailure`
+### 2. `IsFailure`
+
 * **Type:** `bool`
-* **Summary:** Gets a value indicating whether the operation represented by this result failed.
-* **Behavior:** Returns `true` if the `Status.Code` is outside the 2xx range **OR** there are one or more `Errors`. It is the logical negation of `IsSuccess`.
+* **Summary:** Indicates whether the result represents a failure.
+* **Behavior:** Inverse of `IsSuccess`. Returns `true` when one or more errors are present.
 
-### 2.3. `Errors`
+### 3. `Errors`
+
 * **Type:** `IReadOnlyList<ErrorInfo>`
-* **Summary:** Gets a read-only list of structured error information associated with a failed result.
-* **Behavior:** If `IsFailure` is `true`, this collection will contain one or more `ErrorInfo` objects providing details about why the operation failed. If `IsSuccess` is `true`, this collection will be empty.
-* **Remarks:** Provides a comprehensive set of error details, supporting multiple errors for scenarios like validation failures.
+* **Summary:** Gets a structured list of errors associated with this result.
+* **Behavior:** Empty if the result is successful. Each `ErrorInfo` represents a semantically meaningful failure.
 
-### 2.4. `Messages`
+### 4. `Messages`
+
 * **Type:** `IReadOnlyList<string>`
-* **Summary:** Gets a read-only list of informational messages associated with the result.
-* **Behavior:** This collection can contain messages for both successful and failed results, providing additional context that is not necessarily an error (e.g., "User created successfully with warning").
+* **Summary:** Supplementary messages describing internal actions, trace outputs, or hints.
+* **Behavior:** Always present, even on success. These messages are non-semantic and not intended for automated error handling.
 
-### 2.5. `Error`
+### 5. `ErrorMessage`
+
 * **Type:** `string?`
-* **Summary:** Gets the message of the first `ErrorInfo` in the `Errors` collection, or `null` if there are no errors.
-* **Behavior:** Provides a convenient way to access a single, primary error message for display or logging, without needing to iterate through the `Errors` collection.
-* **Remarks:** This property is lazily evaluated for performance optimization.
+* **Summary:** A shortcut to the first error’s `Message`, or `null` if the result is successful.
+* **Behavior:** Often used for UI display, logs, or minimal diagnostics when the full error list is not required.
 
-### 2.6. `Status`
+### 6. `Status`
+
 * **Type:** `IResultStatus`
-* **Summary:** Gets the high-level status of the operation, typically reflecting an HTTP status code or a custom domain-specific code and description.
-* **Behavior:** Provides an abstract representation of the operation's outcome code and its descriptive text. Used internally to determine `IsSuccess` or `IsFailure`.
+* **Summary:** Represents the semantic status of the result (e.g., `Success`, `ValidationFailed`, `Unauthorized`).
+* **Behavior:** Designed for adapter use (e.g., HTTP 400, gRPC code 3) and standardized failure classification.
 
 ---
 
-## 7. Remarks / Additional Notes
+## 🧪 Usage Example
 
-* **Unified Outcome Reporting:** `IResult` standardizes how the outcome of any operation is conveyed, separating the result from the need for exceptions for expected failures.
-* **Read-Only Access:** All properties expose read-only collections or immutable types, ensuring the integrity and predictability of the result once it has been created.
-* **Polymorphic Handling:** Due to its interface nature, methods can accept or return `IResult`, allowing for flexible design that can handle both generic and type-specific results (`IResult<T>`) uniformly.
+```csharp
+IResult result = userService.DeleteUser(id);
+
+if (result.IsSuccess)
+{
+    logger.LogInformation("User deleted successfully.");
+}
+else
+{
+    logger.LogWarning("Delete failed: {Error}", result.ErrorMessage);
+    foreach (var error in result.Errors)
+        logger.LogWarning(" - [{0}] {1}", error.Code, error.Message);
+}
+```
 
 ---
 
-**Last Updated:** 2025-06-08 **Version:** 0.3.0
+## 🧭 Semantic Layers
+
+`IResult` supports **multi-layered semantics**, enabling flexible handling strategies depending on the consumer context:
+
+| Layer               | Mechanism                  | Purpose                                                               |
+| ------------------- | -------------------------- | --------------------------------------------------------------------- |
+| **Outcome Flag**    | `IsSuccess`, `IsFailure`   | Primary binary indicator of success or failure.                       |
+| **Error Context**   | `Errors`, `ErrorMessage`   | Structured, extensible metadata-rich error reporting.                 |
+| **Semantic Status** | `Status` (`IResultStatus`) | Protocol-agnostic classification for mapping and telemetry.           |
+| **Trace Messages**  | `Messages`                 | Logging, debugging, and UI hints not intended for control flow logic. |
+
+---
+
+## 🔁 Implementations
+
+| Type                                                    | Description                                                              |
+| ------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [`Result`](xref:Zentient.Results.Result)                | Standard non-generic implementation supporting success/failure outcomes. |
+| [`Result<T>`](xref:Zentient.Results.Result{T})          | Generic version carrying a typed value alongside error context.          |
+| [`HttpResult`](xref:Zentient.Endpoints.Http.HttpResult) | Transport-specific implementation for HTTP with ProblemDetails mapping.  |
+| [`GrpcResult`](xref:Zentient.Endpoints.Grpc.GrpcResult) | gRPC-adapted implementation including trailers and metadata.             |
+
+---
+
+## ⚠️ Remarks
+
+* `IResult` is non-generic. For value-carrying results, use [`IResult<T>`](xref:Zentient.Results.IResult{T}).
+* Errors are always expressed as structured `ErrorInfo` objects—never plain strings or exceptions.
+* `Messages` are **optional** but highly encouraged for traceability in CQRS, observability pipelines, or user hints.
+* Implementing types should preserve immutability, thread-safety, and deterministic behavior once created.
+
+---
+
+## 🧩 Integration and Interoperability
+
+`IResult` is consumed across all major Zentient Framework modules and integrates seamlessly with protocols and tooling:
+
+| Integration Layer    | Role                                                                                            |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| **Error Modeling**   | Backed by [`ErrorInfo`](xref:Zentient.Results.ErrorInfo) for complete structured error support. |
+| **HTTP Adapters**    | Translated to HTTP ProblemDetails via `Zentient.Endpoints.Http.HttpResultAdapter`.              |
+| **gRPC Integration** | Transformed into `Status`/`Metadata` using `GrpcResultAdapter`.                                 |
+| **CQRS Pipelines**   | Used in handlers and middlewares for command/query result propagation.                          |
+| **Telemetry**        | Enriched and observed via `Zentient.Telemetry.ITelemetryEnricher`.                              |
+
+---
+
+## 📚 See Also
+
+* [`IResult<T>`](xref:Zentient.Results.IResult{T})
+* [`ErrorInfo`](xref:Zentient.Results.ErrorInfo)
+* [`Result`](xref:Zentient.Results.Result)
+* [`IResultStatus`](xref:Zentient.Results.IResultStatus)
+* [Result Handling Patterns](link-to-docs/patterns-result-pipelines.md)
+* [Zentient Error Architecture](link-to-docs/design-error-architecture.md)
+
+---
+
+## 🏷️ Tags
+
+`#API` `#ResultModel` `#FunctionalCore` `#ErrorHandling` `#Immutable` `#TransportReady` `#ZentientCore`
