@@ -1,47 +1,111 @@
-# API Reference: IResultStatus
+# 📘 API Reference: `interface` – `Zentient.Results.IResultStatus`
 
-## 1. IResultStatus
-
-### 1.1. Overview
-
-* **Namespace:** `Zentient.Results`
-* **Type:** `Interface`
-* **Summary:** Defines the contract for a high-level status associated with an operation's outcome. It provides a numerical code and a human-readable description, allowing for consistent and extensible status reporting within the `IResult` and `IResult<T>` types.
-
-### 1.2. Design Philosophy / Rationale
-
-`IResultStatus` decouples the specific meaning of an operation's outcome from the core `Result` types. This separation allows `Result` and `Result<T>` to remain generic, while providing a flexible mechanism to convey diverse statuses, such as HTTP status codes (e.g., 200 OK, 404 Not Found) or custom, domain-specific states (e.g., "OrderPartiallyFulfilled"). Its interface nature enables extensibility, allowing developers to define their own status implementations if needed.
-
-### 1.3. Inheritance / Implementation
-
-* **Implemented by:** `ResultStatus`
+> **Namespace:** `Zentient.Results`
+> **Assembly:** `Zentient.Results.dll`
+> **Available since:** `v0.1.0`
 
 ---
 
-## 2. Properties
+## 📖 Summary
 
-### 2.1. `Code`
+Defines a **transport-agnostic semantic status abstraction**, representing the intended meaning of a result outcome via a numeric `Code` and a human-readable `Description`.
 
-* **Type:** `int`
-* **Summary:** Gets the numerical code representing the status of the operation.
-* **Behavior:** For HTTP-aligned statuses, this typically corresponds to an HTTP status code (e.g., 200, 400, 500). For custom statuses, it can be any integer value defined by the implementor.
-* **Remarks:** Used internally by `IResult` to determine `IsSuccess` or `IsFailure` (codes in the 2xx range are generally considered successful).
-
-### 2.2. `Description`
-
-* **Type:** `string`
-* **Summary:** Gets a human-readable description of the status.
-* **Behavior:** Provides a concise text representation of the `Code`, offering more context than just the number.
-* **Remarks:** Examples include "OK", "Bad Request", "Not Found", or custom descriptions like "Item Already Exists".
+> Enables mapping result semantics across protocols (e.g., HTTP 400, gRPC Code 3) without binding core logic to any specific transport layer.
+> Central to observability, adapter interoperability, and consistent client behavior.
 
 ---
 
-## 7. Remarks / Additional Notes
+## 🔖 Type Signature
 
-* **Semantic Meaning:** `IResultStatus` provides a crucial layer of semantic meaning to operation outcomes. While `ErrorInfo` offers granular details about *why* something failed, `IResultStatus` tells you *what kind* of outcome occurred at a higher level.
-* **Extensibility:** By being an interface, `IResultStatus` supports the creation of custom status types beyond those predefined in `ResultStatuses`, catering to unique application domain requirements.
-* **Consistency:** Its presence in all `IResult` types ensures a consistent way to check the top-level outcome, making error handling and API response generation more uniform.
+```csharp
+public interface IResultStatus
+```
 
 ---
 
-**Last Updated:** 2025-06-08 **Version:** 0.3.0
+## 💡 Design Philosophy / Rationale
+
+`IResultStatus` encapsulates a lightweight, protocol-neutral model for communicating result semantics across layers and systems.
+
+### Key Principles:
+
+* 🧭 **Semantic Clarity:** Communicates *what* the outcome means, not just *whether* it succeeded or failed.
+* 🚦 **Protocol Neutrality:** Abstracts status semantics without assuming HTTP, gRPC, or messaging conventions.
+* 🔗 **Mappable to Transport:** Can be safely translated to HTTP codes, gRPC statuses, NACKs, etc.
+* 🔍 **Observability Integration:** Used in structured logging, telemetry, and problem diagnostics.
+
+---
+
+## 📦 Members
+
+| Property      | Type     | Description                                                                 |
+| ------------- | -------- | --------------------------------------------------------------------------- |
+| `Code`        | `int`    | Integer identifier for the result status (e.g., `200`, `400`, `409`, etc.). |
+| `Description` | `string` | Human-readable semantic label (e.g., `"OK"`, `"Not Found"`, `"Conflict"`).  |
+
+---
+
+## 🧪 Usage Example
+
+```csharp
+IResult result = userService.DeleteUser(userId);
+
+if (result.Status.Code == 404)
+{
+    Console.WriteLine($"Not Found: {result.Status.Description}");
+}
+```
+
+---
+
+## ⚠️ Remarks
+
+* `IResultStatus` **does not impose** transport-specific meaning but is frequently mapped to:
+
+  * HTTP status codes (e.g., 400, 404, 409)
+  * gRPC status codes (e.g., `InvalidArgument`, `NotFound`)
+  * Messaging outcomes (e.g., NACKs, retries, dead-letter)
+
+* Common usage includes:
+
+  * Adapter surface layers (`HttpResultStatus`, `GrpcResultStatus`)
+  * `IResultStatusMapper` for dynamic protocol translation
+  * ProblemDetails generation and observability correlation
+
+---
+
+## 🔁 Implementations
+
+| Type                                                                | Description                                                  |
+| ------------------------------------------------------------------- | ------------------------------------------------------------ |
+| [`HttpResultStatus`](xref:Zentient.Endpoints.Http.HttpResultStatus) | Predefined status constants for HTTP mappings.               |
+| `GrpcResultStatus`                                                  | gRPC-compatible status abstraction with trailer support.     |
+| `InMemoryResultStatus`                                              | Lightweight status used for testing and in-memory pipelines. |
+
+---
+
+## 🧩 Integration and Interoperability
+
+| Layer               | Role                                                                            |
+| ------------------- | ------------------------------------------------------------------------------- |
+| **Result Binding**  | Used as the `Status` property in `IResult` and `IResult<T>`.                    |
+| **Adapters**        | Consumed by result mappers in Zentient.Endpoints (`Http`, `Grpc`, `Messaging`). |
+| **Telemetry**       | Captured and enriched via `ITelemetryObserver` and span tagging.                |
+| **CQRS / Services** | Facilitates standardization of domain outcomes for UI and external clients.     |
+
+---
+
+## 📚 See Also
+
+* [`IResult`](xref:Zentient.Results.IResult)
+* [`IResult<T>`](xref:Zentient.Results.IResult{T})
+* [`HttpResultStatus`](xref:Zentient.Endpoints.Http.HttpResultStatus)
+* [`IResultStatusMapper`](xref:Zentient.Endpoints.Abstractions.IResultStatusMapper)
+* [`ErrorInfo`](xref:Zentient.Results.ErrorInfo)
+* [Result Semantics & Status Mapping](link-to-docs/conventions-result-status-mapping.md)
+
+---
+
+## 🏷️ Tags
+
+`#API` `#ResultStatus` `#SemanticOutcome` `#TransportNeutral` `#ErrorMapping` `#Observability` `#ZentientCore`
