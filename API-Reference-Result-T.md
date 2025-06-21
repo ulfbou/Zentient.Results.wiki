@@ -1,209 +1,175 @@
-# API Reference: Result<T>
+# 📘 API Reference: `class` – `Zentient.Results.Result<T>`
 
-## 1. Result<T>
+> **Namespace:** `Zentient.Results`
+> **Assembly:** `Zentient.Results.dll`
+> **Available since:** `v0.1.0`
 
-### 1.1. Overview
+---
 
-  * **Namespace:** `Zentient.Results`
-  * **Type:** `readonly struct`
-  * **Summary:** Represents the immutable outcome of an operation that returns a specific value of type `T`. It explicitly indicates success or failure, providing access to the `T` value (on success), status, messages, and structured error information. This generic `Result` type is central to enabling functional programming patterns like mapping and binding.
+## 📖 Summary
 
-### 1.2. Design Philosophy / Rationale
+Represents the **outcome of an operation returning a value of type `T`**, modeling success with an encapsulated value or failure with detailed structured errors and semantic status.
 
-`Result<T>` is designed as a `readonly struct` to ensure immutability, thread-safety, and performance benefits by minimizing heap allocations. It extends the core `IResult` contract by adding a typed `Value` property, making it explicit what kind of data a successful operation returns. Its robust set of factory methods and monadic operators (`Map`, `Bind`, `Match`) facilitate a fluent, composable, and error-aware programming style, crucial for building predictable application flows.
+> Extends [`Result`](xref:Zentient.Results.Result), adding typed value support and functional monadic operations such as `Map`, `Bind`, and `Match`.
 
-### 1.3. Inheritance / Implementation
+---
 
-  * `Implements:` `IResult<T>` (which itself implements `IResult`)
+## 🔖 Type Signature
 
------
+```csharp
+public sealed class Result<T> : Result, IResult<T>, IEquatable<Result<T>>
+```
 
-## 2. Constructors
+---
 
-### 2.1. Internal Constructor
+## 🧩 Design Principles
 
-  * **Signature:** `internal Result(T? value, IResultStatus status, IEnumerable<string>? messages = null, IEnumerable<ErrorInfo>? errors = null)`
-  * **Summary:** Initializes a new instance of the `Result<T>` struct. This constructor is internal and primarily used by the static factory methods.
-  * **Parameters:**
-      * `value` (`T?`): The value of type `T` to associate with the result. This will be `null` or `default(T)` for failed results, or if no content is intended (`NoContent`).
-      * `status` (`IResultStatus`): The high-level status of the operation (e.g., `ResultStatuses.Success`, `ResultStatuses.BadRequest`).
-      * `messages` (`IEnumerable<string>?`): An optional collection of informational messages associated with the result.
-      * `errors` (`IEnumerable<ErrorInfo>?`): An optional collection of structured error information.
+* ✅ **Immutable and Thread-Safe:** All properties are readonly and internally backed by immutable collections.
+* 🎯 **Semantic Outcome:** Uses `IResultStatus` to describe result intent independent of transport protocols.
+* 🧱 **Error-Rich Failures:** Encapsulates structured failure details using `ErrorInfo`.
+* 🔗 **Monadic Functional API:** Supports fluent composition with `Map`, `Bind`, `Match`, and side-effect methods like `Tap`.
+* 📦 **Serialization-Ready:** Fully compatible with `System.Text.Json` and legacy WCF serialization.
 
------
+---
 
-## 3. Properties
+## 🛠️ Constructor
 
-*Note: `Result<T>` implements `IResult<T>` (and thus `IResult`), so it exposes all properties defined by `IResult<T>` and `IResult` (`Value`, `IsSuccess`, `IsFailure`, `Errors`, `Messages`, `Error`, `Status`). Refer to the `IResult<T>` and `IResult` documentation for details on these properties.*
+```csharp
+internal Result(
+    T? value,
+    IResultStatus status,
+    IEnumerable<string>? messages = null,
+    IEnumerable<ErrorInfo>? errors = null)
+```
 
------
+| Parameter  | Type                      | Description                                 |
+| ---------- | ------------------------- | ------------------------------------------- |
+| `value`    | `T?`                      | The encapsulated success value (nullable).  |
+| `status`   | `IResultStatus`           | Semantic status describing the result.      |
+| `messages` | `IEnumerable<string>?`    | Optional informational or success messages. |
+| `errors`   | `IEnumerable<ErrorInfo>?` | Optional structured error collection.       |
 
-## 4. Factory Methods
+---
 
-### 4.1. `Success(T value, string? message = null)`
+## 📥 Static Factory Methods
 
-  * **Signature:** `public static IResult<T> Success(T value, string? message = null)`
-  * **Summary:** Creates a successful `Result<T>` instance with the specified value.
-  * **Parameters:**
-      * `value` (`T`): The successful value produced by the operation.
-      * `message` (`string?`): Optional. An informational message to associate with the successful result.
-  * **Return Value:** (`IResult<T>`): A new successful `Result<T>` instance with `ResultStatuses.Success` (HTTP 200 OK).
-  * **Example Usage:**
-    ```csharp
-    IResult<int> successResult = Result<int>.Success(42, "Calculation complete.");
-    // successResult.IsSuccess is true, successResult.Value is 42
-    ```
+| Method                                                                                 | Description                                                         |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `Success(T value, IResultStatus? status = null, IEnumerable<string>? messages = null)` | Creates a successful result encapsulating a value.                  |
+| `Success(T value, string? message)`                                                    | Creates a success result with a single message.                     |
+| `Created(...)`, `Accepted(...)`, `Ok(...)`, `NoContent(...)`                           | Semantically named success constructors aligned with HTTP statuses. |
+| `Failure(T? value, ErrorInfo error, IResultStatus? status = null)`                     | Creates a failure with an optional value and single error.          |
+| `Failure(ErrorInfo error, IResultStatus? status = null)`                               | Failure with no value and a single error.                           |
+| `Failure(T? value, IEnumerable<ErrorInfo> errors, ...)`                                | Failure with multiple errors and optional value.                    |
+| `Validation(...)`                                                                      | Failure with 422 Unprocessable Entity status.                       |
+| `NotFound(...)`, `Unauthorized(...)`, `Forbidden(...)`, `Conflict(...)`                | Failure results with standard HTTP-aligned statuses.                |
+| `FromException(...)`                                                                   | Creates a failure result from an exception.                         |
 
-### 4.2. `Ok(T value, string? message = null)`
+---
 
-  * **Signature:** `public static IResult<T> Ok(T value, string? message = null)`
-  * **Summary:** Creates a successful `Result<T>` instance, semantically equivalent to `Success`, with an "OK" status.
-  * **Parameters:**
-      * `value` (`T`): The successful value produced by the operation.
-      * `message` (`string?`): Optional. An informational message for the "OK" status. Defaults to an empty string.
-  * **Return Value:** (`IResult<T>`): A new successful `Result<T>` instance with `ResultStatuses.Success` (HTTP 200 OK).
-  * **Example Usage:**
-    ```csharp
-    IResult<string> okResponse = Result<string>.Ok("Data retrieved.", "Success!");
-    ```
+## 🔁 Functional and Monadic Methods
 
-### 4.3. `Created(T value, string? message = null)`
+| Method      | Signature                                                                         | Description                                               |
+| ----------- | --------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `Map<U>`    | `IResult<U> Map<U>(Func<T, U> selector)`                                          | Projects successful value to a new result.                |
+| `Bind<U>`   | `IResult<U> Bind<U>(Func<T, IResult<U>> binder)`                                  | Chains dependent result-producing operations.             |
+| `Tap`       | `IResult<T> Tap(Action<T> onSuccess)`                                             | Executes side effect on success, returns original result. |
+| `OnSuccess` | `IResult<T> OnSuccess(Action<T> action)`                                          | Executes action on success.                               |
+| `OnFailure` | `IResult<T> OnFailure(Action<IReadOnlyList<ErrorInfo>> action)`                   | Executes action on failure.                               |
+| `Match<U>`  | `U Match<U>(Func<T, U> onSuccess, Func<IReadOnlyList<ErrorInfo>, U> onFailure)`   | Transforms the result into a value.                       |
+| `Finally`   | `IResult<T> Finally(Action onCompletion)`<br>`U Finally<U>(Func<U> onCompletion)` | Executes code regardless of result outcome.               |
 
-  * **Signature:** `public static IResult<T> Created(T value, string? message = null)`
-  * **Summary:** Creates a successful `Result<T>` instance with a "Created" status and the specified value.
-  * **Parameters:**
-      * `value` (`T`): The value of the resource that was created.
-      * `message` (`string?`): Optional. An informational message for the created status.
-  * **Return Value:** (`IResult<T>`): A new successful `Result<T>` instance with `ResultStatuses.Created` (HTTP 201 Created).
-  * **Example Usage:**
-    ```csharp
-    User newUser = new User { Id = Guid.NewGuid(), Name = "John Doe" };
-    IResult<User> userCreated = Result<User>.Created(newUser, "User account created successfully.");
-    ```
+---
 
-### 4.4. `NoContent(string? message = null)`
+## 📤 Value Access Methods
 
-  * **Signature:** `public static IResult<T> NoContent(string? message = null)`
-  * **Summary:** Creates a successful `Result<T>` instance with a "No Content" status, indicating that the operation succeeded but no value is being returned.
-  * **Parameters:**
-      * `message` (`string?`): Optional. An informational message for the no content status.
-  * **Return Value:** (`IResult<T>`): A new successful `Result<T>` instance with `ResultStatuses.NoContent` (HTTP 204 No Content) and `Value` set to `default(T)`.
-  * **Example Usage:**
-    ```csharp
-    IResult<bool> deleteSuccess = Result<bool>.NoContent("Record removed."); // Value will be default(bool)
-    ```
+| Method                                     | Description                                 |
+| ------------------------------------------ | ------------------------------------------- |
+| `GetValueOrThrow()`                        | Returns the value or throws if failure.     |
+| `GetValueOrThrow(string message)`          | Throws with a custom exception message.     |
+| `GetValueOrThrow(Func<Exception> factory)` | Throws a custom exception.                  |
+| `GetValueOrDefault(T fallback)`            | Returns the value or a fallback on failure. |
 
-### 4.5. `Failure(T? value, ErrorInfo error, IResultStatus status)`
+---
 
-  * **Signature:** `public static IResult<T> Failure(T? value, ErrorInfo error, IResultStatus status)`
-  * **Summary:** Creates a failed `Result<T>` instance with an optional value, a single `ErrorInfo`, and a specific status.
-  * **Parameters:**
-      * `value` (`T?`): An optional value to include, even if the result is a failure (e.g., a partially constructed object).
-      * `error` (`ErrorInfo`): The structured error information.
-      * `status` (`IResultStatus`): The status for the failed operation.
-  * **Return Value:** (`IResult<T>`): A new failed `Result<T>` instance.
-  * **Example Usage:**
-    ```csharp
-    ErrorInfo notFound = new ErrorInfo(ErrorCategory.NotFound, "UserNotFound", "User not found.");
-    IResult<User> failedUser = Result<User>.Failure(default, notFound, ResultStatuses.NotFound);
-    ```
+## ⚖️ Equality and Hashing
 
-### 4.6. `Failure(T? value, IEnumerable<ErrorInfo> errors, IResultStatus status)`
+| Member                     | Description                             |
+| -------------------------- | --------------------------------------- |
+| `Equals(Result<T>? other)` | Performs structural equality check.     |
+| `GetHashCode()`            | Computes a hash code based on state.    |
+| `==` / `!=` operators      | Compares result instances structurally. |
 
-  * **Signature:** `public static IResult<T> Failure(T? value, IEnumerable<ErrorInfo> errors, IResultStatus status)`
-  * **Summary:** Creates a failed `Result<T>` instance with an optional value, a collection of `ErrorInfo` objects, and a specific status.
-  * **Parameters:**
-      * `value` (`T?`): An optional value to include.
-      * `errors` (`IEnumerable<ErrorInfo>`): A collection of structured error information. Cannot be null or empty.
-      * `status` (`IResultStatus`): The status for the failed operation.
-  * **Return Value:** (`IResult<T>`): A new failed `Result<T>` instance.
-  * **Exceptions Thrown:** `ArgumentNullException` (if `errors` is null), `ArgumentException` (if `errors` collection is empty).
-  * **Example Usage:**
-    ```csharp
-    List<ErrorInfo> validationErrors = new List<ErrorInfo>
-    {
-        new ErrorInfo(ErrorCategory.Validation, "NameTooShort", "Name must be at least 3 characters."),
-        new ErrorInfo(ErrorCategory.Validation, "EmailInvalid", "Email format is incorrect.")
-    };
-    IResult<User> multiErrorUser = Result<User>.Failure(default, validationErrors, ResultStatuses.BadRequest);
-    ```
+---
 
-### 4.7. `Validation(IEnumerable<ErrorInfo> errors)`
+## 📦 Implicit Conversion
 
-  * **Signature:** `public static IResult<T> Validation(IEnumerable<ErrorInfo> errors)`
-  * **Summary:** Creates a failed `Result<T>` instance specifically for validation errors, using `ResultStatuses.UnprocessableEntity`.
-  * **Parameters:**
-      * `errors` (`IEnumerable<ErrorInfo>`): A collection of `ErrorInfo` objects representing validation failures.
-  * **Return Value:** (`IResult<T>`): A new failed `Result<T>` instance with `ResultStatuses.UnprocessableEntity` (HTTP 422 Unprocessable Entity) and `Value` set to `default(T)`.
-  * **Example Usage:**
-    ```csharp
-    IResult<Order> orderValidationFailure = Result<Order>.Validation(validationErrors);
-    ```
+```csharp
+public static implicit operator Result<T>(T value)
+```
 
-### 4.8. `FromException(T? value, Exception ex, IResultStatus? status = null)`
+Allows implicit conversion from a value of type `T` to a successful `Result<T>` instance.
 
-  * **Signature:** `public static IResult<T> FromException(T? value, Exception ex, IResultStatus? status = null)`
-  * **Summary:** Creates a failed `Result<T>` instance from an `Exception`, with an optional value.
-  * **Parameters:**
-      * `value` (`T?`): An optional value to include even if the result is a failure.
-      * `ex` (`Exception`): The exception to encapsulate.
-      * `status` (`IResultStatus?`): Optional. The status for the result. Defaults to `ResultStatuses.Error` (HTTP 500 Internal Server Error).
-  * **Return Value:** (`IResult<T>`): A new failed `Result<T>` instance with an `ErrorInfo` derived from the exception details.
-  * **Behavior:** The exception's type name becomes the `ErrorInfo.Code`, its message becomes `ErrorInfo.Message`, and the exception itself is included in `ErrorInfo.Data` for deeper inspection.
-  * **Example Usage:**
-    ```csharp
-    try
-    {
-        throw new DivideByZeroException("Cannot divide by zero.");
-    }
-    catch (Exception ex)
-    {
-        IResult<double> errorResult = Result<double>.FromException(0.0, ex);
-        // errorResult.Error will be "Cannot divide by zero."
-    }
-    ```
+---
 
------
+## 🧪 Properties
 
-## 5. Operators
+| Name                    | Type                                                                     | Description                                               |
+| ----------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `Value`                 | `T?`                                                                     | The encapsulated success value.                           |
+| Inherited from `Result` | `IsSuccess`, `IsFailure`, `Status`, `Errors`, `Messages`, `ErrorMessage` | See [`Result`](xref:Zentient.Results.Result) for details. |
 
-### 5.1. `implicit operator Result<T>(T value)`
+---
 
-  * **Signature:** `public static implicit operator Result<T>(T value)`
-  * **Summary:** Allows implicit conversion of a value of type `T` directly into a successful `Result<T>` instance.
-  * **Rationale:** Provides a highly ergonomic syntax for returning a successful result when only the value is available, reducing boilerplate.
-  * **Behavior:** If the `value` is `null`, it converts to a `NoContent` result. Otherwise, it converts to a `Success` result with the provided `value`.
-  * **Example Usage:**
-    ```csharp
-    User foundUser = new User { Name = "Jane" };
-    IResult<User> result = foundUser; // Implicitly converts to Result<User>.Success(foundUser)
+## 🧾 ToString()
 
-    IResult<string> emptyStringResult = null; // Implicitly converts to Result<string>.NoContent()
-    ```
+Returns a string representing the result state, including the value, status, and messages or errors.
 
------
+---
 
-## 6. Example Usage (ToString() Override)
+## 🔁 Serialization
 
-### 6.1. `ToString()`
+| Format       | Support Details                                                                         |
+| ------------ | --------------------------------------------------------------------------------------- |
+| JSON         | Fully compatible with `System.Text.Json` via `ResultJsonConverter`                      |
+| DataContract | Supported for legacy WCF integration via `[DataContract]` and `[DataMember]` attributes |
 
-  * **Signature:** `public override string ToString()`
-  * **Summary:** Provides a string representation of the `Result<T>` instance for debugging and logging purposes.
-  * **Behavior:**
-      * For successful results: `Result<TypeName>: Success (StatusCode) | Value: [Value.ToString() or "null"] | Message: [Optional Message]`
-      * For failed results: `Result<TypeName>: Failure (StatusCode) | Error: [First Error Message] | All Errors: [All ErrorInfo.ToString() messages]`
-  * **Example Usage:**
-    ```csharp
-    IResult<int> successResult = Result<int>.Success(123);
-    Console.WriteLine(successResult.ToString()); // Output: Result<Int32>: Success (200) OK | Value: 123
+---
 
-    IResult<string> failedResult = Result<string>.Failure(
-        default,
-        new ErrorInfo(ErrorCategory.General, "Code", "Something went wrong!"),
-        ResultStatuses.BadRequest);
-    Console.WriteLine(failedResult.ToString()); // Output: Result<String>: Failure (400) Bad Request | Error: Something went wrong! | All Errors: [General:Code] Something went wrong!
-    ```
+## 🧪 Usage Example
 
------
+```csharp
+var result = Result<int>.Success(42, "Operation completed successfully.");
 
-**Last Updated:** 2025-06-08 **Version:** 0.3.0
+if (result.IsSuccess)
+{
+    Console.WriteLine($"Value: {result.Value}");
+}
+
+var stringResult = result.Map(x => x.ToString());
+```
+
+---
+
+## 🧠 Remarks
+
+* `Result<T>` is designed for **type-safe, functional result handling** in all layers of an application, including CQRS and distributed systems.
+* Prefer `Match` or `Map` over direct `Value` access for safe error handling.
+* All instances are immutable and thread-safe.
+* Supports rich, composable error and status propagation.
+
+---
+
+## 📚 See Also
+
+* [`Result`](xref:Zentient.Results.Result)
+* [`IResult<T>`](xref:Zentient.Results.IResult{T})
+* [`ErrorInfo`](xref:Zentient.Results.ErrorInfo)
+* [`IResultStatus`](xref:Zentient.Results.IResultStatus)
+* [Functional Result Patterns](link-to-docs/patterns-functional-result.md)
+
+---
+
+## 🏷️ Tags
+
+`#API` `#GenericResult` `#FunctionalProgramming` `#ErrorHandling` `#Monadic` `#ZentientCore`
