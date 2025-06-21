@@ -241,3 +241,5 @@ try {
 ## 🏷️ Tags
 
 `#ErrorHandling` `#Immutable` `#TelemetryReady` `#JsonCompatible` `#RFC7807` `#IResultCore`
+
+**Last Updated:** 2025-06-21 **Version:** 0.4.0
