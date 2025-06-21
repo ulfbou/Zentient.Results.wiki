@@ -1,4 +1,4 @@
-# 📘 API Reference: `class` – `Zentient.Results.Result`
+# 📘 API Reference: `class` – `Result`
 
 > **Namespace:** `Zentient.Results`
 > **Assembly:** `Zentient.Results.dll`
@@ -8,162 +8,174 @@
 
 ## 📖 Summary
 
-Represents the **outcome of a non-generic operation**, modeling either success with optional trace messages or failure with structured error information and semantic status.
+Represents the **standard non-generic implementation** of `IResult`, encapsulating success/failure state, structured errors, diagnostic messages, and a semantic status code for operations that do not return a value.
 
-> Implements [`IResult`](xref:Zentient.Results.IResult) as the canonical transport-neutral result abstraction for commands, workflow steps, or service actions that do not produce a return value.
+> *`Result` provides a reliable, fluent foundation for command-style or void-returning operations in a consistent, exception-free manner.*
+
+---
+
+## 💡 Design Philosophy / Rationale
+
+The `Result` class follows a **functional, declarative, and transport-agnostic model**, ideal for outcome-based programming. It encourages the propagation of structured failures over exceptions and facilitates clear control flow.
+
+### Key Design Principles:
+
+* 🔁 **Binary Outcome Semantics** – Clear success/failure via `IsSuccess`, `IsFailure`.
+* 🧱 **Structured Error Modeling** – Integrates `ErrorInfo` for semantic error representation.
+* 🚫 **Void-Compatible** – Designed for operations where no return value is needed.
+* ⚙️ **Composable & Adapter-Ready** – Works well in CQRS, middleware, and HTTP/gRPC layers.
+* 📑 **Trace-Aware** – Supports diagnostic messages for enhanced observability and auditing.
 
 ---
 
 ## 🔖 Type Signature
 
 ```csharp
-public sealed class Result : IResult, IEquatable<Result>
+public sealed class Result : IResult
 ```
 
 ---
 
-## 💡 Design Philosophy / Rationale
+## 🏗️ Constructors
 
-`Result` is the base implementation of `IResult`, purpose-built for:
+### 1.1. `Result(IReadOnlyList<ErrorInfo>, IResultStatus, IReadOnlyList<string>)`
 
-* ✅ **Immutable Outcome Modeling:** All properties are read-only and safely shareable.
-* 🚦 **Semantic Status Propagation:** Leverages `IResultStatus` to communicate result intent (e.g., `Success`, `Conflict`, `ValidationFailed`).
-* 🧩 **Error-Centric Diagnostics:** All failure states are backed by a typed collection of `ErrorInfo` entries.
-* 🧵 **Thread-Safe Construction:** Internally backed immutable collections ensure concurrency safety.
-* 📦 **Serialization-Ready:** Supports `System.Text.Json`, WCF, and structured diagnostics via custom converters.
+* **Signature:**
+  `public Result(IReadOnlyList<ErrorInfo> errors, IResultStatus status, IReadOnlyList<string> messages)`
+* **Summary:** Initializes a fully-defined result instance with explicit outcome metadata.
+* **Parameters:**
+
+  * `errors` (`IReadOnlyList<ErrorInfo>`): List of structured errors (empty for success).
+  * `status` (`IResultStatus`): Semantic result status.
+  * `messages` (`IReadOnlyList<string>`): Diagnostic messages (optional).
+* **Remarks:** Use static factory methods for clearer semantics and intent.
 
 ---
 
-## 🏗️ Inheritance
+## 🏭 Static Factory Methods
 
-```text
-System.Object
-   └── Zentient.Results.Result
+### 2.1. `Success()`
+
+* **Signature:** `public static Result Success()`
+* **Summary:** Returns a success result with no errors.
+* **Return Value:** `Result`: An instance with `IsSuccess == true`, no errors, and `ResultStatus.Success`.
+
+```csharp
+var result = Result.Success();
 ```
+
+---
+
+### 2.2. `Failure(...)`
+
+* **Signature:**
+  `public static Result Failure(IEnumerable<ErrorInfo> errors, IResultStatus status)`
+* **Summary:** Creates a failed result with errors and a failure status.
+* **Parameters:**
+
+  * `errors` (`IEnumerable<ErrorInfo>`): One or more structured errors.
+  * `status` (`IResultStatus`): Semantic status.
+* **Return Value:** `Result`: A failed result instance.
+
+---
+
+### 2.3. `FromException(...)`
+
+* **Signature:**
+  `public static Result FromException(Exception exception)`
+* **Summary:** Converts an unhandled exception into a failed result.
+* **Parameters:**
+
+  * `exception` (`Exception`): The thrown exception.
+* **Return Value:** `Result`: A failed result with an `ErrorInfo` derived from the exception.
 
 ---
 
 ## 📦 Properties
 
-| Property       | Type                       | Description                                                                 |
-| -------------- | -------------------------- | --------------------------------------------------------------------------- |
-| `IsSuccess`    | `bool`                     | Indicates whether the result represents a successful operation.             |
-| `IsFailure`    | `bool`                     | Indicates whether the operation failed (`!IsSuccess`).                      |
-| `Errors`       | `IReadOnlyList<ErrorInfo>` | Immutable collection of structured errors; empty if successful.             |
-| `Messages`     | `IReadOnlyList<string>`    | Optional developer-facing or trace messages.                                |
-| `ErrorMessage` | `string?`                  | Message from the first error; `null` if successful.                         |
-| `Status`       | `IResultStatus`            | Semantic status representing the outcome classification (e.g., `Conflict`). |
+### 3.1. `Errors`
+
+* **Type:** `IReadOnlyList<ErrorInfo>`
+* **Summary:** Structured list of errors.
+* **Behavior:** Empty on success. Each error carries rich metadata.
+
+### 3.2. `Messages`
+
+* **Type:** `IReadOnlyList<string>`
+* **Summary:** Diagnostic or audit messages associated with the operation.
+* **Behavior:** Optional, always present (can be empty).
+
+### 3.3. `Status`
+
+* **Type:** `IResultStatus`
+* **Summary:** Protocol-agnostic status (e.g., validation error, unauthorized).
+* **Behavior:** Used for mapping to HTTP/gRPC/etc.
+
+### 3.4. `IsSuccess`
+
+* **Type:** `bool`
+* **Summary:** Indicates whether the operation succeeded.
+* **Behavior:** `true` if `Errors` is empty.
+
+### 3.5. `IsFailure`
+
+* **Type:** `bool`
+* **Summary:** Indicates whether the operation failed.
+* **Behavior:** `true` if `Errors.Count > 0`.
+
+### 3.6. `ErrorMessage`
+
+* **Type:** `string?`
+* **Summary:** Shortcut to the first error's message.
+* **Behavior:** `null` if the result is successful.
 
 ---
 
-## 🛠️ Constructor
-
-### `Result(IResultStatus status, IEnumerable<string>? messages = null, IEnumerable<ErrorInfo>? errors = null)`
-
-Initializes a new instance of the `Result` class.
-
-| Parameter  | Type                      | Description                                 |
-| ---------- | ------------------------- | ------------------------------------------- |
-| `status`   | `IResultStatus`           | Semantic status of the result.              |
-| `messages` | `IEnumerable<string>?`    | Optional informational or success messages. |
-| `errors`   | `IEnumerable<ErrorInfo>?` | Optional error list. Used in failure cases. |
-
----
-
-## 🧪 Usage Example
+## 🧪 Usage Examples
 
 ```csharp
-var result = Result.Success("User successfully registered.");
+public IResult SaveUser(User user)
+{
+    if (!user.IsValid())
+    {
+        return Result.Failure(new[] {
+            ErrorInfo.Create("InvalidUser", "User failed validation.")
+        }, ResultStatus.FailedValidation);
+    }
 
-if (result)
-{
-    Console.WriteLine("✅ " + string.Join(", ", result.Messages));
+    userRepository.Save(user);
+    return Result.Success();
 }
-else
+```
+
+```csharp
+var result = SaveUser(user);
+
+if (result.IsFailure)
 {
-    Console.WriteLine("❌ Error: " + result.ErrorMessage);
-    foreach (var error in result.Errors)
-        Console.WriteLine($" - {error.Code}: {error.Message}");
+    logger.LogError(result.ErrorMessage);
 }
 ```
 
 ---
 
-## 🧰 Static Factory Methods
+## ⚠️ Remarks
 
-| Method                    | Description                                                     |
-| ------------------------- | --------------------------------------------------------------- |
-| `Success(...)`            | Creates a generic success result with optional messages/status. |
-| `Created(...)`            | Success result representing a resource creation.                |
-| `Accepted(...)`           | Success result representing asynchronous acceptance.            |
-| `NoContent(...)`          | Success result indicating no return data.                       |
-| `Failure(...)`            | Failure result from one or more `ErrorInfo` instances.          |
-| `Validation(...)`         | Failure with status `422 Unprocessable Entity`.                 |
-| `FromException(...)`      | Converts an `Exception` into a structured failure result.       |
-| `NotFound(...)`           | Failure with status `404 Not Found`.                            |
-| `Unauthorized(...)`       | Failure with status `401 Unauthorized`.                         |
-| `Forbidden(...)`          | Failure with status `403 Forbidden`.                            |
-| `Conflict(...)`           | Failure with status `409 Conflict`.                             |
-| `RequestTimeout(...)`     | Failure with status `408 Request Timeout`.                      |
-| `Gone(...)`               | Failure with status `410 Gone`.                                 |
-| `PreconditionFailed(...)` | Failure with status `412 Precondition Failed`.                  |
-| `TooManyRequests(...)`    | Failure with status `429 Too Many Requests`.                    |
-| `NotImplemented(...)`     | Failure with status `501 Not Implemented`.                      |
-| `ServiceUnavailable(...)` | Failure with status `503 Service Unavailable`.                  |
-
----
-
-## ⚙️ Instance Methods
-
-| Method Signature                                                               | Description                                                    |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| `GetFirstError() : IResult`                                                    | Returns a failure result containing only the first error.      |
-| `OnSuccess(Action onSuccess) : IResult`                                        | Invokes action if the result is successful.                    |
-| `OnFailure(Action<IReadOnlyList<ErrorInfo>> onFailure) : IResult`              | Invokes action if the result is a failure.                     |
-| `Match<T>(Func<T> onSuccess, Func<IReadOnlyList<ErrorInfo>, T> onFailure) : T` | Pattern-matching API for transforming result based on outcome. |
-| `Finally(Action onCompletion) : IResult`                                       | Executes finalization logic regardless of outcome.             |
-| `Finally<T>(Func<T> onCompletion) : T`                                         | Returns a computed value after unconditional finalization.     |
-| `MapError(Func<IReadOnlyList<ErrorInfo>, IReadOnlyList<ErrorInfo>>) : IResult` | Transforms the error list (no-op on success).                  |
-| `ToString() : string`                                                          | Returns a diagnostic string representation of the result.      |
-| `Equals(Result? other) : bool`                                                 | Compares two results for deep equality.                        |
-| `GetHashCode() : int`                                                          | Computes a hash code based on structural members.              |
-| `operator ==(Result? left, Result? right) : bool`                              | Compares two results for equality.                             |
-| `operator !=(Result? left, Result? right) : bool`                              | Compares two results for inequality.                           |
-| `implicit operator bool(Result result)`                                        | Allows `if (result)` syntax; true if `IsSuccess`.              |
-
----
-
-## 🔐 Thread Safety
-
-All `Result` instances are immutable and safe for concurrent use in multithreaded applications.
-
----
-
-## 🧱 Immutability
-
-* Internally backed by `readonly` fields and `init`-only collections.
-* Guaranteed immutability post-construction.
-
----
-
-## 📤 Serialization
-
-| Format             | Support Details                                                              |
-| ------------------ | ---------------------------------------------------------------------------- |
-| `System.Text.Json` | Fully supported via custom `ResultJsonConverter`.                            |
-| WCF                | Annotated with `[DataContract]` and `[DataMember]` for legacy compatibility. |
+* Designed for operations where no return value is expected (`void` semantics).
+* Should be composed with extension methods such as `Bind`, `Then`, and `Match`.
+* Implements `IResult` and guarantees immutability, serialization compatibility, and structured behavior.
 
 ---
 
 ## 🧩 Integration and Interoperability
 
-| Layer               | Role                                                                                   |
-| ------------------- | -------------------------------------------------------------------------------------- |
-| **Core Result API** | Primary non-generic implementation of `IResult`.                                       |
-| **Error Model**     | Uses `ErrorInfo` for failure semantics.                                                |
-| **Adapters**        | Returned by adapters in `Zentient.Endpoints.Http`, `Grpc`, and messaging transports.   |
-| **Telemetry**       | Captured by `ITelemetryObserver`, supports span tagging and structured trace metadata. |
-| **CQRS Pipelines**  | Returned by command handlers or middleware pipelines that do not return values.        |
+| Component / Layer         | Role                                                               |
+| ------------------------- | ------------------------------------------------------------------ |
+| **CQRS Command Handlers** | Common return type for `CommandResult`-style operations            |
+| **HTTP Adapters**         | Converts into `ProblemDetails` via Zentient.Endpoints.Http         |
+| **gRPC**                  | Translated to status metadata using `GrpcResultAdapter`            |
+| **Telemetry/Tracing**     | Supports diagnostics via `Messages` and `Zentient.Telemetry` hooks |
+| **Validation**            | Composed with rule engine outputs via `ErrorInfo.Create(...)`      |
 
 ---
 
@@ -171,202 +183,17 @@ All `Result` instances are immutable and safe for concurrent use in multithreade
 
 * [`IResult`](xref:Zentient.Results.IResult)
 * [`ErrorInfo`](xref:Zentient.Results.ErrorInfo)
-* [`IResultStatus`](xref:Zentient.Results.IResultStatus)
 * [`Result<T>`](xref:Zentient.Results.Result{T})
-* [`ResultStatuses`](xref:Zentient.Results.ResultStatuses)
-* [Error and Result Architecture](link-to-docs/design-error-architecture.md)
+* [`ResultTransformationExtensions`](xref:Zentient.Results.ResultTransformationExtensions)
+* [Error Architecture](link-to-docs/design-error-architecture.md)
 
 ---
 
 ## 🏷️ Tags
 
-`#API` `#ResultModel` `#FunctionalComposition` `#Outcome` `#ErrorHandling` `#Immutable` `#TransportReady` `#ZentientCore`
+`#API` `#VoidResult` `#ErrorHandling` `#Immutability` `#ZentientCore` `#StructuredErrors`
 
+---
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+**Last Updated:** 2025-06-21
+**Version:** 0.4.0
