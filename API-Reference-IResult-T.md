@@ -1,4 +1,4 @@
-# 📘 API Reference: `interface` – `Zentient.Results.IResult<T>`
+# 📘 API Reference: `interface` – `IResult<T>`
 
 > **Namespace:** `Zentient.Results`
 > **Assembly:** `Zentient.Results.dll`
@@ -8,9 +8,23 @@
 
 ## 📖 Summary
 
-Represents the **typed result of an operation**, encapsulating either a successful value of type `T` or a structured failure described by one or more `ErrorInfo` instances.
+Represents a **generic result type** that combines binary success/failure semantics with an optional **typed value** for successful outcomes, alongside structured errors, messages, and semantic status.
 
-> `IResult<T>` extends [`IResult`](xref:Zentient.Results.IResult), enriching it with a strongly-typed success payload and fluent composition capabilities (`Map`, `Bind`, `Match`), enabling powerful functional workflows and transport-agnostic result modeling.
+> *`IResult<T>` is the standard abstraction for returning value-rich results while preserving error-awareness, observability, and transport-agnostic semantics.*
+
+---
+
+## 💡 Design Philosophy / Rationale
+
+`IResult<T>` builds upon the `IResult` interface by introducing a **typed success value** (`T`). It enables **pure functional result composition** while allowing full propagation of structured error information and status metadata.
+
+Key principles include:
+
+* 🧰 **Composability with Typed Values** — Enables fluent `Map`, `Bind`, and monadic operations.
+* 📦 **Structured Failure Modeling** — Inherits all capabilities of `IResult`.
+* 🧪 **Observability-Ready** — Includes `Messages` for diagnostics and telemetry pipelines.
+* 🔗 **Interoperability** — Compatible with transport adapters and protocol-mapped status models.
+* 🔒 **Immutability by Contract** — Result objects are intended to be read-only after creation.
 
 ---
 
@@ -22,158 +36,107 @@ public interface IResult<T> : IResult
 
 ---
 
-## 💡 Design Philosophy / Rationale
-
-`IResult<T>` provides a **type-safe, immutable contract** for expressing success with a value or failure with detailed error context. It is optimized for use across domain logic, CQRS, service boundaries, and transport adapters.
-
-### Key Principles:
-
-* 🧱 **Composable Abstraction:** Enables fluent chaining and transformation via functional methods (`Map`, `Bind`, `Tap`, `Match`).
-* 🔐 **Safe Value Access:** Avoids nullable ambiguity with `GetValueOrThrow()` and fallback strategies like `GetValueOrDefault()`.
-* ⚠️ **Explicit Failure Modeling:** All errors are structured and machine-readable (`ErrorInfo`), avoiding exceptions for control flow.
-* 📦 **Separation of Concerns:** Combines error semantics, messages, and value into a single, cohesive model.
-* 📈 **Observability-Ready:** Integrates with telemetry, trace enrichment, and CQRS pipelines.
-
----
-
-## 📦 Members
+## 📦 Properties
 
 ### 1. `Value`
 
-* **Type:** `T?`
-* **Summary:** Gets the successful result value, or `null` if the result represents a failure.
-* **Remarks:** Prefer using `GetValueOrThrow()` to avoid null-safety risks.
+* **Type:** `T`
+* **Summary:** The value returned by the operation if it succeeded.
+* **Behavior:** Only populated when `IsSuccess` is `true`. May throw if accessed when `IsFailure` is `true`.
+* **Remarks:** Safe extraction should use `.Unwrap()` or `.GetValueOrDefault(...)` extension methods.
+
+### Inherited Properties from `IResult`
+
+Refer to [`IResult`](xref:Zentient.Results.IResult) for:
+
+* `IsSuccess` (`bool`)
+* `IsFailure` (`bool`)
+* `Errors` (`IReadOnlyList<ErrorInfo>`)
+* `Messages` (`IReadOnlyList<string>`)
+* `ErrorMessage` (`string?`)
+* `Status` (`IResultStatus`)
 
 ---
 
-### 2. `GetValueOrThrow()`
+## 🔧 Methods (Extension-Based Functional API)
 
-* **Signature:** `T GetValueOrThrow()`
-* **Summary:** Returns the value if the result is successful; otherwise throws an exception with the first error message.
+Extension methods available for `IResult<T>` (see `ResultTransformationExtensions`):
 
----
-
-### 3. `GetValueOrThrow(string message)`
-
-* **Signature:** `T GetValueOrThrow(string message)`
-* **Summary:** Same as above, but allows specifying a custom exception message.
-
----
-
-### 4. `GetValueOrThrow(Func<Exception> exceptionFactory)`
-
-* **Signature:** `T GetValueOrThrow(Func<Exception> exceptionFactory)`
-* **Summary:** Throws a custom exception provided by the factory if the result is a failure.
+| Method                   | Description                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| `Map<TIn, TOut>(...)`    | Transforms the value of a successful result to a new type.                    |
+| `Bind<TIn, TOut>(...)`   | Applies a result-returning function to a successful result.                   |
+| `Then<TIn>(...)`         | Executes an action if the result is successful; otherwise propagates failure. |
+| `GetValueOrDefault(...)` | Returns the result's value or a fallback default.                             |
+| `Unwrap()`               | Extracts the value or throws if the result is a failure.                      |
 
 ---
 
-### 5. `GetValueOrDefault(T fallback)`
-
-* **Signature:** `T GetValueOrDefault(T fallback)`
-* **Summary:** Returns the value if present; otherwise returns the specified fallback.
-
----
-
-### 6. `Map<U>(Func<T, U> selector)`
-
-* **Signature:** `IResult<U> Map<U>(Func<T, U> selector)`
-* **Summary:** Projects the success value into a new result type if successful; propagates errors otherwise.
-
----
-
-### 7. `Bind<U>(Func<T, IResult<U>> binder)`
-
-* **Signature:** `IResult<U> Bind<U>(Func<T, IResult<U>> binder)`
-* **Summary:** Performs monadic composition by chaining a result-producing operation on success.
-
----
-
-### 8. `Tap(Action<T> onSuccess)`
-
-* **Signature:** `IResult<T> Tap(Action<T> onSuccess)`
-* **Summary:** Executes an action if successful, returning the original result unchanged.
-
----
-
-### 9. `OnSuccess(Action<T> action)`
-
-* **Signature:** `IResult<T> OnSuccess(Action<T> action)`
-* **Summary:** Alias of `Tap`. Executes the action only if the result is successful.
-
----
-
-### 10. `OnFailure(Action<IReadOnlyList<ErrorInfo>> action)`
-
-* **Signature:** `IResult<T> OnFailure(Action<IReadOnlyList<ErrorInfo>> action)`
-* **Summary:** Executes the action only if the result is a failure.
-
----
-
-### 11. `Match<U>(Func<T, U> onSuccess, Func<IReadOnlyList<ErrorInfo>, U> onFailure)`
-
-* **Signature:** `U Match<U>(Func<T, U> onSuccess, Func<IReadOnlyList<ErrorInfo>, U> onFailure)`
-* **Summary:** Reduces the result into a unified output based on success or failure.
-
----
-
-## 🧪 Usage Example
+## 🧪 Usage Examples
 
 ```csharp
-IResult<User> result = userService.TryGetUser(userId);
+IResult<User> result = userService.GetUserById(id);
 
-var displayName = result
-    .Map(user => user.FullName)
-    .GetValueOrDefault("Anonymous");
-
-result.OnFailure(errors =>
+if (result.IsSuccess)
 {
-    foreach (var error in errors)
-        Console.WriteLine($"Error: {error.Code} - {error.Message}");
-});
+    var user = result.Value;
+    Console.WriteLine($"Welcome, {user.FullName}!");
+}
+else
+{
+    logger.LogError("User fetch failed: {0}", result.ErrorMessage);
+}
+```
+
+Composition example:
+
+```csharp
+var userDisplayResult = userService.GetUserById(id)
+    .Map(user => user.FullName)
+    .Bind(name => emailService.SendWelcomeEmail(name));
 ```
 
 ---
 
 ## 🧭 Semantic Layers
 
-`IResult<T>` builds on `IResult` by adding a **fourth semantic layer** for value propagation:
-
-| Layer               | Mechanism                       | Purpose                                                         |
-| ------------------- | ------------------------------- | --------------------------------------------------------------- |
-| **Outcome Flag**    | `IsSuccess`, `IsFailure`        | High-level boolean indicator of operational success or failure. |
-| **Error Context**   | `Errors`, `ErrorMessage`        | Structured, extensible semantic errors (`ErrorInfo`).           |
-| **Semantic Status** | `Status` (`IResultStatus`)      | Protocol-neutral classification for mapping and observability.  |
-| **Value**           | `Value`, `Map`, `Bind`, `Match` | Typed payload and functional composition on success.            |
-
----
-
-## ⚠️ Remarks
-
-* `IResult<T>` should always be **treated as immutable**—implementations must not mutate once created.
-* Avoid accessing `Value` directly; prefer `GetValueOrThrow()` or the `Match()` pattern to ensure safety.
-* Use `Bind` for safe chaining of dependent operations that may fail.
-* `Match` is ideal for transforming the result into a final output (e.g., HTTP response, DTO, view model).
+| Layer               | Member(s)                | Purpose                                                     |
+| ------------------- | ------------------------ | ----------------------------------------------------------- |
+| **Outcome Flag**    | `IsSuccess`, `IsFailure` | Primary success/failure indicator.                          |
+| **Value**           | `Value`, `Map`, `Bind`   | Access and transformation of typed results.                 |
+| **Error Context**   | `Errors`, `ErrorMessage` | Structured diagnostics and failure analysis.                |
+| **Semantic Status** | `Status`                 | Status-driven protocol interoperability (e.g., HTTP, gRPC). |
+| **Trace Messages**  | `Messages`               | Hints, logs, and audit trail data.                          |
 
 ---
 
 ## 🔁 Implementations
 
-| Type                                                       | Description                                                             |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------- |
-| [`Result<T>`](xref:Zentient.Results.Result{T})             | Standard immutable implementation for typed success/failure.            |
-| [`HttpResult<T>`](xref:Zentient.Endpoints.Http.HttpResult) | Adapter for HTTP transport, including automatic ProblemDetails mapping. |
-| [`GrpcResult<T>`](xref:Zentient.Endpoints.Grpc.GrpcResult) | gRPC-compatible variant carrying trailers and status metadata.          |
+| Type                                                          | Description                                       |
+| ------------------------------------------------------------- | ------------------------------------------------- |
+| [`Result<T>`](xref:Zentient.Results.Result{T})                | Default generic result implementation.            |
+| [`HttpResult<T>`](xref:Zentient.Endpoints.Http.HttpResult{T}) | HTTP-specific typed result using ProblemDetails.  |
+| [`GrpcResult<T>`](xref:Zentient.Endpoints.Grpc.GrpcResult{T}) | Typed result with gRPC code and trailer metadata. |
+
+---
+
+## ⚠️ Remarks
+
+* Always check `IsSuccess` before accessing `Value`.
+* Use `.Unwrap()` with caution: it throws on failure.
+* Supports **fluent error-aware pipelines** in CQRS, service layers, and adapters.
+* Suitable for **async-first design** using `Task<IResult<T>>` or `ValueTask<IResult<T>>`.
 
 ---
 
 ## 🧩 Integration and Interoperability
 
-| Layer               | Role                                                                                         |
-| ------------------- | -------------------------------------------------------------------------------------------- |
-| **Error Semantics** | Backed by [`ErrorInfo`](xref:Zentient.Results.ErrorInfo) for detailed and structured errors. |
-| **CQRS Pipelines**  | Used in Zentient-compatible `IRequestHandler<T, IResult<T>>` patterns for predictable flow.  |
-| **HTTP & gRPC**     | Adapted into status responses with structured payloads (e.g., ProblemDetails, gRPC Status).  |
-| **Telemetry**       | Enriched via `Zentient.Telemetry.ITelemetryEnricher` for spans, metrics, and diagnostics.    |
+| Layer               | Role                                                                 |
+| ------------------- | -------------------------------------------------------------------- |
+| **CQRS Handlers**   | Used as a return type for queries and commands with typed outputs.   |
+| **Adapters**        | Adapted via `HttpResultAdapter<T>`, `GrpcResultAdapter<T>`.          |
+| **Observability**   | Messages enriched by `Zentient.Telemetry.ITelemetryEnricher`.        |
+| **Functional APIs** | Consumed by `Map`, `Bind`, `Then`, and other transformation methods. |
 
 ---
 
@@ -182,12 +145,16 @@ result.OnFailure(errors =>
 * [`IResult`](xref:Zentient.Results.IResult)
 * [`Result<T>`](xref:Zentient.Results.Result{T})
 * [`ErrorInfo`](xref:Zentient.Results.ErrorInfo)
+* [`ResultTransformationExtensions`](xref:Zentient.Results.ResultTransformationExtensions)
 * [`IResultStatus`](xref:Zentient.Results.IResultStatus)
-* [Functional Result Composition](link-to-docs/patterns-functional-result.md)
-* [Zentient Error Architecture](link-to-docs/design-error-architecture.md)
 
 ---
 
 ## 🏷️ Tags
 
-`#API` `#GenericResult` `#FunctionalCore` `#Composable` `#ErrorModel` `#TransportReady` `#ZentientCore`
+`#API` `#GenericResult` `#FunctionalCore` `#Immutable` `#FluentAPI` `#ErrorHandling` `#TypedResults` `#ZentientCore`
+
+---
+
+**Last Updated:** 2025-06-21
+**Version:** 0.4.0
