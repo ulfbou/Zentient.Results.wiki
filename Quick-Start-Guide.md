@@ -296,11 +296,11 @@ public class ProfileProcessor
 
 You've now learned the absolute basics of Zentient.Results\! To explore more advanced features and deeper architectural insights, please refer to these wiki pages:
 
-  * **[[Basic Usage Patterns](Basic-Usage-Patterns)](Basic-Usage-Patterns)**: More examples and common scenarios for creating and consuming results.
+  * **[Basic Usage Patterns](Basic-Usage-Patterns)**: More examples and common scenarios for creating and consuming results.
   * **[Structured Error Handling with `ErrorInfo`](Structured-Error-Handling-with-ErrorInfo-and-ErrorCategory)**: A detailed dive into the error model.
-  * **[[Chaining and Composing Operations](Chaining-and-Composing-Operations)](Chaining-and-Composing-Operations)**: Advanced usage of `Map`, `Bind`, `Then`, `OnSuccess`, `OnFailure`, and `Match`.
-  * **[[Integrating with ASP.NET Core](Integrating-with-ASP.NET-Core)](Integrating-with-ASP.NET-Core)**: Guidance on using Zentient.Results in web applications.
-  * **[[Architecture Overview](https://github.com/ulfbou/Zentient.Results/blob/main/ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/ARCHITECTURE.md)**: Understand the library's design principles.
-  * **[[Contributing](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**: Learn how to contribute to the project.
+  * **[Chaining and Composing Operations](Chaining-and-Composing-Operations)**: Advanced usage of `Map`, `Bind`, `Then`, `OnSuccess`, `OnFailure`, and `Match`.
+  * **[Integrating with ASP.NET Core](Integrating-with-ASP.NET-Core)**: Guidance on using Zentient.Results in web applications.
+  * **[Architecture Overview](https://github.com/ulfbou/Zentient.Results/blob/main/ARCHITECTURE.md)**: Understand the library's design principles.
+  * **[Contributing](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**: Learn how to contribute to the project.
 
 For the full source code and README, visit the [[Zentient.Results GitHub Repository](https://github.com/ulfbou/Zentient.Results)](https://github.com/ulfbou/Zentient.Results).
