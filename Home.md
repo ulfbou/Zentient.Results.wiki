@@ -34,7 +34,6 @@ dotnet add package Zentient.Results
 ```csharp
 using Zentient.Results;
 using System;
-using System.Linq; // For .FirstOrDefault()
 
 public class DataService
 {
@@ -42,15 +41,17 @@ public class DataService
     {
         if (id <= 0)
         {
-            return Result<string>.BadRequest(
-                ErrorInfo.Validation("InvalidId", "ID must be positive.")
+            return Result<string>.Failure(
+                default, // Value is default for failure
+                new ErrorInfo(ErrorCategory.Validation, "InvalidId", "ID must be positive."),
+                ResultStatuses.BadRequest
             );
         }
 
         if (id == 404)
         {
             return Result<string>.NotFound(
-                ErrorInfo.NotFound("DataNotFound", $"Data with ID {id} not found.")
+                new ErrorInfo(ErrorCategory.NotFound, "DataNotFound", $"Data with ID {id} not found.")
             );
         }
 
@@ -68,35 +69,28 @@ if (successResult.IsSuccess)
     Console.WriteLine($"Success: {successResult.Value}"); // Output: Success: Data for ID: 123
 }
 
-// Handle failure (e.g., ID <= 0)
+// Handle failure
 IResult<string> failureResult = service.FetchData(-5);
 if (failureResult.IsFailure)
 {
-    Console.WriteLine($"Failure ({failureResult.Status.Code}): {failureResult.ErrorMessage}"); // Output: Failure (400): ID must be positive.
-    // Access full error details: failureResult.Errors.FirstOrDefault()?.Detail
+    Console.WriteLine($"Failure ({failureResult.Status.Code}): {failureResult.Error}"); // Output: Failure (400): ID must be positive.
+    // Access full error details: failureResult.Errors
 }
 
 // Chaining operations
 IResult<int> parsedIdResult = service.FetchData(500)
-    .Map(data => int.Parse(data.Replace("Data for ID: ", "")));
+    .Map(data => int.Parse(data.Replace("Data for ID: ", ""))); // Map string to int if successful
     
 if (parsedIdResult.IsSuccess)
 {
     Console.WriteLine($"Parsed ID: {parsedIdResult.Value}"); // Output: Parsed ID: 500
 }
-
-// Handle another failure case (e.g., ID == 404)
-IResult<string> notFoundResult = service.FetchData(404);
-if (notFoundResult.IsFailure)
-{
-    Console.WriteLine($"Not Found ({notFoundResult.Status.Code}): {notFoundResult.ErrorMessage}"); // Output: Not Found (404): Data with ID 404 not found.
-}
 ```
 
 For more examples and detailed usage instructions, visit:
 
-  * **[[Quick Start Guide](Quick-Start-Guide)](Quick-Start-Guide)**
-  * **[[Basic Usage Patterns](Basic-Usage-Patterns)](Basic-Usage-Patterns)**
+  * **[Quick Start Guide](Quick-Start-Guide)**
+  * **[Basic Usage Patterns](Basic-Usage-Patterns)**
 
 -----
 
@@ -113,14 +107,14 @@ Explore the wiki to deepen your understanding of Zentient.Results:
 ### How-To Guides
 
   * **[Chaining and Composing Operations (`Map`, `Bind`, `Then`)](Chaining-and-Composing-Operations)**
-  * **[[Integrating with ASP.NET Core Controllers and Minimal APIs](Integrating-with-ASP.NET-Core)](Integrating-with-ASP.NET-Core)**
-  * **[[Customizing Result Statuses and Error Information](Customizing-Result-Statuses-and-Error-Information)](Customizing-Result-Statuses-and-Error-Information)**
+  * **[Integrating with ASP.NET Core Controllers and Minimal APIs](Integrating-with-ASP.NET-Core)**
+  * **[Customizing Result Statuses and Error Information](Customizing-Result-Statuses-and-Error-Information)**
   * **[Serialization and Deserialization with `System.Text.Json`](Serialization-and-Deserialization)**
 
 ### Architectural Deep Dive
 
-  * **[[Architecture Overview](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/ARCHITECTURE.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/ARCHITECTURE.md)**
-  * **[[Key Design Decisions](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/DESIGN_DECISIONS.md)](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/DESIGN_DECISIONS.md)**
+  * **[Architecture Overview](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/ARCHITECTURE.md)**
+  * **[Key Design Decisions](https://github.com/ulfbou/Zentient.Results/blob/main/Docs/Zentient.Results/DESIGN_DECISIONS.md)**
 
 -----
 
@@ -128,15 +122,15 @@ Explore the wiki to deepen your understanding of Zentient.Results:
 
 We welcome contributions from the community! If you're interested in helping us improve Zentient.Results, please refer to:
 
-  * **[[Contributing Guidelines](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**
-  * **[[Code of Conduct](https://github.com/ulfbou/Zentient.Results/blob/main/CODE_OF_CONDUCT.md)](https://github.com/ulfbou/Zentient.Results/blob/main/CODE_OF_CONDUCT.md)**
+  * **[Contributing Guidelines](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**
+  * **[Code of Conduct](https://github.com/ulfbou/Zentient.Results/blob/main/CODE_OF_CONDUCT.md)**
 
 -----
 
 ## Support & Community
 
-  * **Report an Issue:** If you find a bug or have a feature request, please open an issue on our [[GitHub Issues page](https://github.com/ulfbou/Zentient.Results/issues)](https://github.com/ulfbou/Zentient.Results/issues).
-  * **[Discussions](https://github.com/ulfbou/Zentient.Results/discussions):** Join our [Discussions](https://github.com/ulfbou/Zentient.Results/discussions) to ask questions or share ideas.
+  * **Report an Issue:** If you find a bug or have a feature request, please open an issue on our [[GitHub Issues page](https://github.com/ulfbou/Zentient.Results/issues)].
+  * **Discussions:** Join our [[Discussions](https://github.com/ulfbou/Zentient.Results/discussions)] to ask questions or share ideas.
 
 -----
 
