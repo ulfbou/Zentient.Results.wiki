@@ -303,4 +303,4 @@ You've now learned the absolute basics of Zentient.Results\! To explore more adv
   * **[Architecture Overview](https://github.com/ulfbou/Zentient.Results/blob/main/ARCHITECTURE.md)**: Understand the library's design principles.
   * **[Contributing](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**: Learn how to contribute to the project.
 
-For the full source code and README, visit the [[Zentient.Results GitHub Repository](https://github.com/ulfbou/Zentient.Results)](https://github.com/ulfbou/Zentient.Results).
+For the full source code and README, visit the [Zentient.Results GitHub Repository](https://github.com/ulfbou/Zentient.Results).
