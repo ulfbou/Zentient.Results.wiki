@@ -8,7 +8,7 @@ Licensed under the MIT License. See the [[LICENSE](https://github.com/ulfbou/Zen
 
 ### Quick Links
 
-  * [**[Zentient.Results Home (Wiki Main Page)](https://www.google.com/search?q=https://github.com/ulfbou/Zentient.Results/wiki)**]
+  * [**[Zentient.Results Home (Wiki Main Page)](https://github.com/ulfbou/Zentient.Results/wiki)**]
   * [**[Main Repository (GitHub)](https://github.com/ulfbou/Zentient.Results)**]
   * [**[Report an Issue / Feature Request](https://github.com/ulfbou/Zentient.Results/issues)**]
   * [**[Contributing Guidelines](https://github.com/ulfbou/Zentient.Results/blob/main/CONTRIBUTING.md)**]
@@ -24,5 +24,3 @@ Licensed under the MIT License. See the [[LICENSE](https://github.com/ulfbou/Zen
 -----
 
 *Thank you for exploring the Zentient.Results documentation! We hope it helps you build robust and reliable applications.*
-
-*Last updated: 28 May 2025*
